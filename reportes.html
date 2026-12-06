@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReport | Mis reportes</title>
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-leaf"></i> EcoReport</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Mi panel</a></li>
+                <li><a href="nuevoreporte.html">Nuevo reporte</a></li>
+                <li><a class="active" href="reportes.html">Mis reportes</a></li>
+                <li><a href="#" id="cerrarSesion">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="table-box">
+
+            <h1>Ubicación de mis reportes</h1>
+
+            <div class="leyenda">
+                <span><i class="punto verde"></i> Prioridad baja</span>
+                <span><i class="punto amarillo"></i> Prioridad media</span>
+                <span><i class="punto rojo"></i> Urgente</span>
+            </div>
+
+            <div id="mapaReportes"></div>
+
+            <h1>Mis reportes</h1>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Problema</th>
+                            <th>Prioridad</th>
+                            <th>Ubicación</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaReportes"></tbody>
+                </table>
+            </div>
+
+            <p id="sinReportes"></p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>EcoReport | Seguimiento ambiental</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="./js/comun.js"></script>
+    <script src="./js/reporte.js"></script>
+</body>
+
+</html>

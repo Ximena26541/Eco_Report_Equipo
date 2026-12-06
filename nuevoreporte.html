@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReport | Nuevo reporte</title>
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-leaf"></i> EcoReport</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Mi panel</a></li>
+                <li><a class="active" href="nuevoreporte.html">Nuevo reporte</a></li>
+                <li><a href="reportes.html">Mis reportes</a></li>
+                <li><a href="#" id="cerrarSesion">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-box">
+            <h1>Registrar problema ambiental</h1>
+
+            <form id="reporteForm">
+
+                <label>Tipo de problema</label>
+                <select id="tipo" required>
+                    <option value="">Selecciona una opción</option>
+                    <option>Basura</option>
+                    <option>Desperdicio de agua</option>
+                    <option>Contaminación</option>
+                    <option>Otro</option>
+                </select>
+
+                <label>Prioridad del problema</label>
+                <select id="prioridad" required>
+                    <option value="">Selecciona la prioridad</option>
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Urgente">Urgente</option>
+                </select>
+
+                <label>Ubicación o dirección</label>
+                <input type="text" id="ubicacion" placeholder="Ej. Plaza Principal, León, Guanajuato" required>
+
+                <button type="button" class="btn" id="buscarDireccion">
+                    Buscar ubicación
+                </button>
+
+                <p id="mensajeUbicacion"></p>
+                <p id="coordenadas">No has seleccionado una ubicación.</p>
+
+                <label>Selecciona la ubicación en el mapa</label>
+                <p>Haz clic en el mapa para colocar el marcador.</p>
+                <div id="mapaSeleccion"></div>
+                <p id="coordenadas">No has seleccionado una ubicación.</p>
+
+                <label>Descripción</label>
+                <textarea id="descripcion" rows="5" placeholder="Describe el problema" required></textarea>
+
+                <label>Agregar evidencia</label>
+                <input type="file" id="evidencia" accept="image/*">
+
+                <button type="submit" class="btn">Enviar reporte</button>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>EcoReport | Cuidando el medio ambiente</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="./js/comun.js"></script>
+    <script src="./js/nuevo-reporte.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReport | Análisis ambiental</title>
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="./css/roles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-leaf"></i> EcoReport</div>
+            <ul class="nav-links">
+                <li><a class="active" href="analista.html">Análisis ambiental</a></li>
+                <li><a href="#" id="cerrarSesion">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container ancho">
+
+        <section class="table-box">
+            <h1>Panel de supervisión y análisis</h1>
+            <p id="saludo"></p>
+
+            <h2>Indicadores ambientales</h2>
+            <div class="stat-grid">
+                <div class="stat"><strong id="indTotal">0</strong><span>Reportes totales</span></div>
+                <div class="stat"><strong id="indPendientes">0</strong><span>Pendientes</span></div>
+                <div class="stat"><strong id="indProceso">0</strong><span>En proceso</span></div>
+                <div class="stat"><strong id="indAtendidos">0</strong><span>Atendidos</span></div>
+                <div class="stat"><strong id="indPorcentaje">0%</strong><span>Porcentaje atendido</span></div>
+                <div class="stat alerta"><strong id="indUrgentes">0</strong><span>Urgentes sin atender</span></div>
+                <div class="stat"><strong id="indTiempo">—</strong><span>Tiempo promedio de atención</span></div>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Estadísticas</h1>
+
+            <div class="graficas">
+                <div>
+                    <h2>Reportes por tipo de problema</h2>
+                    <div id="graficaTipo"></div>
+                </div>
+                <div>
+                    <h2>Reportes por prioridad</h2>
+                    <div id="graficaPrioridad"></div>
+                </div>
+                <div>
+                    <h2>Reportes por estado</h2>
+                    <div id="graficaEstado"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Zonas con mayor incidencia</h1>
+
+            <div class="leyenda">
+                <span><i class="punto verde"></i> Prioridad baja</span>
+                <span><i class="punto amarillo"></i> Prioridad media</span>
+                <span><i class="punto rojo"></i> Urgente</span>
+                <span><i class="punto" style="background:#f97316"></i> Zona de mayor incidencia</span>
+            </div>
+
+            <div id="mapaAnalista"></div>
+
+            <h2>Zonas con más reportes</h2>
+            <ol class="lista-zonas" id="listaZonas"></ol>
+            <p id="sinZonas"></p>
+        </section>
+
+        <section class="table-box">
+            <h1>Reporte ejecutivo</h1>
+            <p id="fechaReporte"></p>
+            <div id="resumenEjecutivo"></div>
+
+            <div class="buttons no-print">
+                <button type="button" class="btn" id="btnCsv">Descargar datos (CSV)</button>
+                <button type="button" class="btn secondary" id="btnImprimir">Imprimir / Guardar como PDF</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EcoReport | Análisis ambiental</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./js/comun.js"></script>
+    <script src="./js/analista.js"></script>
+</body>
+
+</html>

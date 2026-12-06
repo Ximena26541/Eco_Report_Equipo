@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReport | Atención ambiental</title>
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="./css/roles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-leaf"></i> EcoReport</div>
+            <ul class="nav-links">
+                <li><a class="active" href="ambiental.html">Atención ambiental</a></li>
+                <li><a href="#" id="cerrarSesion">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container ancho">
+
+        <section class="table-box">
+            <h1>Panel de atención ambiental</h1>
+            <p id="saludo"></p>
+
+            <div class="stat-grid">
+                <div class="stat"><strong id="statAsignados">0</strong><span>Reportes asignados</span></div>
+                <div class="stat"><strong id="statPendientes">0</strong><span>Pendientes</span></div>
+                <div class="stat"><strong id="statProceso">0</strong><span>En proceso</span></div>
+                <div class="stat"><strong id="statAtendidos">0</strong><span>Atendidos</span></div>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Mapa de mis reportes</h1>
+
+            <div class="leyenda">
+                <span><i class="punto verde"></i> Prioridad baja</span>
+                <span><i class="punto amarillo"></i> Prioridad media</span>
+                <span><i class="punto rojo"></i> Urgente</span>
+            </div>
+
+            <div id="mapaAmbiental"></div>
+        </section>
+
+        <section class="table-box">
+            <h1>Reportes asignados</h1>
+
+            <div class="toolbar">
+                <label for="filtroEstado">Filtrar por estado:</label>
+                <select id="filtroEstado">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Problema</th>
+                            <th>Prioridad</th>
+                            <th>Ubicación</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAsignados"></tbody>
+                </table>
+            </div>
+
+            <p id="sinAsignados"></p>
+        </section>
+
+        <section class="table-box" id="detalle" hidden>
+            <h1 id="detalleTitulo">Reporte</h1>
+
+            <div class="detalle-grid">
+                <div>
+                    <h2>Información del reporte</h2>
+                    <p><strong>Problema:</strong> <span id="dTipo"></span></p>
+                    <p><strong>Prioridad:</strong> <span id="dPrioridad"></span></p>
+                    <p><strong>Ubicación:</strong> <span id="dUbicacion"></span></p>
+                    <p><strong>Reportado por:</strong> <span id="dCiudadano"></span></p>
+                    <p><strong>Fecha:</strong> <span id="dFecha"></span></p>
+                    <p><strong>Descripción:</strong> <span id="dDescripcion"></span></p>
+
+                    <h2>Evidencia</h2>
+                    <div id="dEvidencia"></div>
+                </div>
+
+                <div>
+                    <h2>Actualizar avance</h2>
+
+                    <label for="estadoNuevo">Estado del reporte</label>
+                    <select id="estadoNuevo"></select>
+
+                    <label for="accionTexto">Acción realizada (opcional)</label>
+                    <textarea id="accionTexto" rows="4" placeholder="Ej. Se envió una cuadrilla a limpiar la zona"></textarea>
+
+                    <div class="buttons">
+                        <button type="button" class="btn" id="btnGuardar">Guardar avance</button>
+                        <button type="button" class="btn secondary" id="btnCerrarDetalle">Cerrar</button>
+                    </div>
+
+                    <h2>Historial de acciones</h2>
+                    <ul class="historial" id="dHistorial"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Reportes sin asignar</h1>
+            <p>Puedes tomar un reporte para atenderlo tú.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Problema</th>
+                            <th>Prioridad</th>
+                            <th>Ubicación</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaLibres"></tbody>
+                </table>
+            </div>
+
+            <p id="sinLibres"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EcoReport | Atención ambiental</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="./js/comun.js"></script>
+    <script src="./js/ambiental.js"></script>
+</body>
+
+</html>

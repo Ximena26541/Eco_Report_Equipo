@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReport | Administración</title>
+    <link rel="stylesheet" href="./css/css.css">
+    <link rel="stylesheet" href="./css/roles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-leaf"></i> EcoReport</div>
+            <ul class="nav-links">
+                <li><a class="active" href="admin.html">Administración</a></li>
+                <li><a href="#" id="cerrarSesion">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container ancho">
+
+        <section class="table-box">
+            <h1>Panel del administrador</h1>
+            <p id="saludo"></p>
+
+            <div class="stat-grid">
+                <div class="stat"><strong id="statReportes">0</strong><span>Reportes totales</span></div>
+                <div class="stat"><strong id="statPendientes">0</strong><span>Pendientes</span></div>
+                <div class="stat"><strong id="statProceso">0</strong><span>En proceso</span></div>
+                <div class="stat"><strong id="statAtendidos">0</strong><span>Atendidos</span></div>
+                <div class="stat"><strong id="statUsuarios">0</strong><span>Usuarios activos</span></div>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Gestión de usuarios</h1>
+
+            <h2>Crear usuario</h2>
+            <form id="formUsuario" class="form-inline">
+                <div>
+                    <label for="uNombre">Nombre completo</label>
+                    <input type="text" id="uNombre" placeholder="Nombre completo" required>
+                </div>
+                <div>
+                    <label for="uCorreo">Correo electrónico</label>
+                    <input type="email" id="uCorreo" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div>
+                    <label for="uPassword">Contraseña</label>
+                    <input type="password" id="uPassword" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                </div>
+                <div>
+                    <label for="uRol">Rol</label>
+                    <select id="uRol"></select>
+                </div>
+                <div>
+                    <button type="submit" class="btn">Crear usuario</button>
+                </div>
+            </form>
+
+            <h2>Usuarios registrados</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUsuarios"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="table-box">
+            <h1>Categorías de reportes</h1>
+            <p>Estas son las opciones de "Tipo de problema" que ve el ciudadano al crear un reporte.</p>
+
+            <form id="formCategoria" class="form-inline">
+                <div>
+                    <label for="cNombre">Nueva categoría</label>
+                    <input type="text" id="cNombre" placeholder="Ej. Ruido excesivo" required>
+                </div>
+                <div>
+                    <button type="submit" class="btn">Agregar categoría</button>
+                </div>
+            </form>
+
+            <ul class="lista-simple" id="listaCategorias"></ul>
+        </section>
+
+        <section class="table-box">
+            <h1>Supervisión de reportes</h1>
+            <p>Aquí puedes cambiar el estado de cualquier reporte, asignarlo a personal de atención o eliminarlo.</p>
+
+            <div class="toolbar">
+                <label for="filtroEstado">Filtrar por estado:</label>
+                <select id="filtroEstado">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Problema</th>
+                            <th>Prioridad</th>
+                            <th>Ciudadano</th>
+                            <th>Estado</th>
+                            <th>Asignado a</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaReportes"></tbody>
+                </table>
+            </div>
+
+            <p id="sinReportes"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EcoReport | Administración del sistema</p>
+    </footer>
+
+    <script src="./js/comun.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+
+</html>
